@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Must match the Worker's name in the Cloudflare dashboard (Workers & Pages).
+  "name": "webpix",
+  "compatibility_date": "2026-11-30",
+  // Static site only: everything in ./public is served as-is, with _headers and _redirects applied.
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  // The site lives on www.webpix.in (domains and routes are managed in the Cloudflare dashboard,
+  // so no "routes" key here). Turning off workers.dev avoids a duplicate copy of the site.
+  "workers_dev": false
+}

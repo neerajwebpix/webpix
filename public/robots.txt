@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /webpix-emailer01
+
+Sitemap: https://www.webpix.in/sitemap.xml

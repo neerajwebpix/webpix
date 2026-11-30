@@ -1,0 +1,12 @@
+{
+  "name": "webpix",
+  "private": true,
+  "description": "webpix.in - static site deployed to a Cloudflare Worker (static assets) by Workers Builds on every push to main",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "check": "wrangler deploy --dry-run"
+  },
+  "devDependencies": {
+    "wrangler": "4.169.1"
+  }
+}
