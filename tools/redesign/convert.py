@@ -208,7 +208,7 @@ def clean_styles(wrap):
     """Inline styles from the old design: keep image focal points, map the few that carry meaning to classes, drop the rest."""
     for t in wrap.find_all(style=True):
         st = t['style'].replace(' ', '')
-        if t.name == 'img' and 'object-position' in st:
+        if t.name == 'img' and ('object-position' in st or 'aspect-ratio' in st):
             continue
         if '--a:' in st:
             t['style'] = st.replace('var(--teal)', 'var(--cctv)').replace('var(--blue)', 'var(--wifi)').replace('var(--magenta)', 'var(--coral)').replace('var(--orange)', '#e5b800').replace('var(--purple)', 'var(--night)')
