@@ -96,9 +96,9 @@ def build_body():
     sn_gallery = [n for n in two if n.name == 'div'][0]
     figs = urg_rf_gallery.find_all('figure')[:1] + sn_gallery.find_all('figure')
     gallery3 = '<div class="gallery g3">' + ''.join(f.decode(formatter='html5') for f in figs) + '</div>'
-    letv = ('<p>At some venues it is quicker still: for the LeTV launch at Hyatt Regency, Delhi, we arranged and terminated a fibre '
-            'leased line within one day, and when we returned to Buddh International Circuit in November 2026, the call came at '
-            '10:30 PM and everything was up and running by the next evening. Our guide to <a href="/articles/rf-wireless-link-vs-optical-fibre-internet-for-events-india">'
+    letv = ('<p>At some venues it is quicker still: when we returned to Buddh International Circuit in November 2026, the call came at '
+            '10:30 PM and everything, rebuilt from scratch, was up and running by the next evening, and for the LeTV launch at Hyatt '
+            'Regency, Delhi, we arranged and terminated a fibre leased line within one day. Our guide to <a href="/articles/rf-wireless-link-vs-optical-fibre-internet-for-events-india">'
             'RF wireless links and optical fibre</a> compares the two routes in detail, including line of sight and the Fresnel zone.</p>')
 
     week = sn['If you have a week or more']

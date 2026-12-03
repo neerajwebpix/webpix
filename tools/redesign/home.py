@@ -215,7 +215,7 @@ def s03(ctx):
 <ul class="lt-marks">
 <li><b>&lt; 1 day</b><span>Indian Racing League 2026, back at Buddh International Circuit in November: the call came at 10:30 PM, and everything, rebuilt from scratch, was up and running by the next evening. {ctx.a(EV['irl26']['href'].split('#')[0] + '#nov-2026', 'Case study')}</span></li>
 <li><b>1 day</b><span>LeTV launch, Hyatt Regency Delhi: a 250 Mbps line arranged with the provider, terminated and deployed. {ctx.a(EV['letv']['href'], 'Case study')}</span></li>
-<li><b>3 days</b><span>Indian Racing League 2026, Buddh International Circuit: complete deployment, fibre plus RF backup. {ctx.a(EV['irl26']['href'], 'Case study')}</span></li>
+<li><b>3 days</b><span>Indian Racing League 2026, Buddh International Circuit, 31 October – 1 November: complete deployment, fibre plus RF backup. {ctx.a(EV['irl26']['href'].split('#')[0] + '#oct-2026', 'Case study')}</span></li>
 </ul>
 <div class="lt-acts">
 <a class="btn btn-coral" href="{esc(wa('Hello Webpix, my event is coming up soon. Please check how fast you can set up internet. Venue and city: | Dates: | Attendees: '))}" target="_blank" rel="noopener">{icon('wa')}<span>Check your venue on WhatsApp</span></a>
@@ -231,7 +231,7 @@ def s03(ctx):
 
 LOG = [
     ('Oct · Nov 2026', 'irl26', 'Indian Racing League 2026', 'Buddh International Circuit, Greater Noida', '500 Mbps fibre + 300 Mbps RF',
-     'Live SRT feeds to Jio Hotstar, YouTube Live and Star Sports, with WiFi for 100 people at two locations. Back for 28–29 November, rebuilt from scratch within a day of a 10:30 PM call, with a third WiFi zone about 600 m of fibre from the production room.'),
+     '28–29 November: rebuilt from scratch within a day of a 10:30 PM call, with WiFi for about 180 people in three zones, one about 600 m of fibre from the production room. 31 October–1 November: WiFi for 100 people at two locations. Both times, live SRT feeds to Jio Hotstar, YouTube Live and Star Sports.'),
     ('2019 · 2020', 'gfi', 'Google for India', 'Hyatt Regency and JLN Stadium, Delhi', '850 Mbps',
      'A complete WiFi and LAN build for 1,200 attendees.'),
     ('Dec 2017', 'gdd', 'Google Developer Days', 'BIEC, Bengaluru', '2.7 Gbps from 3 ISPs',
@@ -365,7 +365,7 @@ HOME_FAQ = [
     ('How quickly can you set up temporary internet at our venue?',
      'It depends on how the line reaches the venue. Where the venue already has a fibre point, a line typically takes 2–3 days. '
      'A new fibre run takes 4–8 days, sometimes longer depending on the location, and a wireless RF link takes 2–3 days, '
-     'weather and line of sight permitting. For the Indian Racing League 2026 at Buddh International Circuit, our deployment was completed within 3 days.'),
+     'weather and line of sight permitting. At Buddh International Circuit for the Indian Racing League 2026, we had everything rebuilt and running within a day of a 10:30 PM call in November, after completing our first deployment there within 3 days.'),
     ('Do you work outside Delhi?',
      'Yes. We have delivered Temporary Internet Leased Line and Event WiFi in cities including Mumbai, Bengaluru, Hyderabad, Kolkata, '
      'Jaipur, Goa, Ahmedabad, Coimbatore and Paradeep in Odisha. Our own engineers travel with our own access points, controller and networking gear.'),
