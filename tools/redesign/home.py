@@ -463,7 +463,20 @@ def s08(ctx):
 """
 
 
+def live_home_schema():
+    """The live homepage's own JSON-LD (Organization + WebSite, written by the owner), carried over unchanged."""
+    import json
+    soup = BeautifulSoup(open(LIVE + '/index.html').read(), 'lxml')
+    out = []
+    for s in soup.find_all('script', type='application/ld+json'):
+        out.append(json.loads(s.string))
+    if not any('Organization' in json.dumps(x) for x in out):
+        raise SystemExit('live homepage has no Organization schema: check ' + LIVE + '/index.html')
+    return out
+
+
 def build(ctx):
     t, d, h = MAP['/']
     body = hero(ctx) + s01(ctx) + s02(ctx) + s03(ctx) + s04(ctx) + s05(ctx) + s06(ctx) + s07(ctx) + s08(ctx)
-    return page(ctx, t, d, body, schema=(), body_cls='home')
+    schema = live_home_schema() if ctx.mode == 'prod' else ()
+    return page(ctx, t, d, body, schema=schema, body_cls='home')

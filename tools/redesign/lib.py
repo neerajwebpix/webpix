@@ -149,10 +149,10 @@ ANALYTICS = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-
 def head(ctx, title, description, schema=(), preload_img=None, extra=''):
     p = ctx.path
     canonical = SITE + ('/' if p == '/' else p)
-    out = ['<!DOCTYPE html>\n<html lang="en-IN">\n<head>\n']
-    if ctx.mode == 'prod' and p != '/404':
+    out = ['<!DOCTYPE html>\n<html lang="en-IN">\n<head>\n<meta charset="utf-8">\n']
+    if ctx.mode == 'prod':          # top of <head> on every page, the 404 included (CLAUDE.md: all pages except the emailer)
         out.append(ANALYTICS)
-    out.append('<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n')
+    out.append('<meta name="viewport" content="width=device-width, initial-scale=1">\n')
     out.append(f'<title>{esc(title)}</title>\n<meta name="description" content="{esc(description)}">\n')
     if ctx.mode == 'preview':
         out.append('<meta name="robots" content="noindex, nofollow">\n')

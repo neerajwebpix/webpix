@@ -290,6 +290,20 @@ def extract_cta(wrap):
     return cta, info
 
 
+def eager_first_image(wrap, max_block=3):
+    """The first picture in the body usually sits in the first screen on desktop and is the largest thing there
+    (the LCP element), so it must not wait for lazy loading. Images further down stay lazy."""
+    img = wrap.find('img')
+    if not img or img.get('loading') != 'lazy':
+        return
+    block = img
+    while block.parent is not wrap and block.parent is not None:
+        block = block.parent
+    tops = [c for c in wrap.children if getattr(c, 'name', None)]
+    if block in tops and tops.index(block) <= max_block:
+        del img['loading']
+
+
 def live_schema(soup):
     out = []
     for s in soup.find_all('script', type='application/ld+json'):
@@ -360,6 +374,7 @@ def convert(mode, rel):
     fix_assets(wrap)
     swap_infographics(ctx, wrap)
     toc_items = ensure_ids(wrap)
+    eager_first_image(wrap)
 
     name = crumb_name(path, title)
     trail = crumbs_for(path, name)

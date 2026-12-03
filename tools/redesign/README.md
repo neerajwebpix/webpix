@@ -1,5 +1,11 @@
 # Redesign build tools (design D)
 
+**Live since 3 December 2026** (main `dc8d8df`). The pages in `public/` on main are now the source of truth and
+are edited directly; these tools record how they were made. The input for that build was `public/` at commit
+`92d238c` (old design, after the December restructure); see the note at the top of `build.py` to rebuild from it,
+and `../golive/` for the go-live step (`assemble.py`) and the checks run before the push
+(`validate_public.py`, `mindiff.py`, `browser_audit.py`).
+
 Generator for the overhauled webpix.in. It reads the live pages in `public/`, re-renders them in the new
 template and writes either the noindex preview (`public/new/`) or the go-live build.
 

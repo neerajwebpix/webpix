@@ -1,11 +1,14 @@
 """Build the overhauled webpix.in.
 
-usage: python3 build.py preview   -> /home/claude/webpix/public/new  (served at www.webpix.in/new/)
-NOTE (3 Dec 2026): until branch restructure-2026-12 is merged into main, the preview must be built from it,
-because /new already reflects that restructure (case studies in /event-log, one About page):
-  WEBPIX_LIVE=/home/claude/webpix-rs/public python3 build.py preview
-Any edit to live pages in the meantime goes to both main and the branch.
-       python3 build.py prod      -> /home/claude/work/newsite/out-prod (go-live candidate, kept local)
+WENT LIVE on 3 Dec 2026 (main dc8d8df): the pages in public/ are now the source of truth and are edited directly.
+This builder is kept to document how they were made and to allow a full rebuild if ever needed. Its input was the
+old-design pages as they stood at commit 92d238c (public/ minus /new); export that first, e.g.
+    mkdir -p /tmp/live-source && git -C <repo> archive 92d238c public | tar -x -C /tmp/live-source --strip-components=1 --exclude=public/new
+    WEBPIX_LIVE=/tmp/live-source python3 build.py prod      -> out-prod/
+then tools/golive/assemble.py turned out-prod into public/ (minify, assets, _redirects, _headers, sitemap.xml).
+
+usage: python3 build.py preview   -> <repo>/public/new  (retired: /new now redirects to the root)
+       python3 build.py prod      -> out-prod
 """
 import os, shutil, sys
 from fontTools.ttLib import TTFont
