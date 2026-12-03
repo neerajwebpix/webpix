@@ -58,7 +58,7 @@ REWRITES = {
         'Many questions we get are about how soon we can be ready.',
         f'Many questions we get are about how soon we can be ready. Our page on <a href="{U}">urgent event internet and WiFi</a> lays out the lead time for each route to a venue and what happens after you message us. If you need a line only for one or two days, see the <a href="{S}">internet leased line for short term</a>.'), (
         'For our fastest deliveries and how we check a venue',
-        f'For our fastest deliveries and how we check a venue, see <a href="{U}#tight-deadlines">two deployments under tight deadlines</a>. If your venue already provides internet, our <a href="/services/managed-event-wifi-wired-lan-deployment-india">managed event WiFi and wired LAN</a> service covers the network only.')],
+        f'For our fastest deliveries and how we check a venue, see <a href="{U}#tight-deadlines">three deployments under tight deadlines</a>. If your venue already provides internet, our <a href="/services/managed-event-wifi-wired-lan-deployment-india">managed event WiFi and wired LAN</a> service covers the network only.')],
     '/guides': [(
         'If you are reading these because an event is already close',
         f'If you are reading these because an event is already close, our page on <a href="{U}">urgent event internet and WiFi</a> answers the timing question directly, route by route.')],

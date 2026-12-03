@@ -11,16 +11,20 @@ def add(path, img, **kw):
     kw.update(path=path, img=img)
     SPECS.append(kw)
 
-add('services/rapid-deployment-event-internet-connectivity-india.html', 'rapid-deployment-event-internet-connectivity-india-infographic',
+# v2 (3 Dec 2026): the November 2026 return to Buddh International Circuit added; new file name so the
+# year-long immutable cache on /assets/img/ never serves the two-deployment version
+add('services/rapid-deployment-event-internet-connectivity-india.html', 'rapid-deployment-event-internet-connectivity-india-infographic-v2',
     acc='teal', eyebrow='Rapid deployment · India', tag='Delivered', h1='How fast we have delivered', h1cls='m',
     sub='Speed depends on the venue: its existing connectivity, ISP availability and technical feasibility',
-    body=[('stats', [('1 day', 'LeTV launch, Hyatt Regency Delhi: fibre leased line arranged and terminated'),
+    body=[('stats', [('< 1 day', 'IRL 2026, Buddh International Circuit, Nov: a 10:30 PM call, live by the next evening'),
+                     ('1 day', 'LeTV launch, Hyatt Regency Delhi: fibre leased line arranged and terminated'),
                      ('3 days', 'Indian Racing League 2026, Buddh International Circuit: fibre + RF')]),
           LEAD,
           ('rec', 'Send the venue, dates and bandwidth first: we confirm the fastest route available there', 'pin')],
-    alt='Rapid deployment infographic: Webpix terminated a fibre leased line for LeTV at Hyatt Regency Delhi within one day and delivered '
-        'connectivity for IRL 2026 at Buddh International Circuit within three days, with typical lead times by route',
-    cap='Two deployments under tight deadlines, and our typical lead time for each route to a venue.')
+    alt='Rapid deployment infographic: Webpix had everything set up at Buddh International Circuit within a day of a 10:30 PM call in '
+        'November 2026, terminated a fibre leased line for LeTV at Hyatt Regency Delhi within one day and delivered connectivity for '
+        'IRL 2026 at Buddh International Circuit within three days, with typical lead times by route',
+    cap='Three deployments under tight deadlines, and our typical lead time for each route to a venue.')
 
 add('articles/rf-wireless-link-vs-optical-fibre-internet-for-events-india.html', 'rf-wireless-link-vs-optical-fibre-internet-for-events-india-infographic',
     acc='blue', eyebrow='Connectivity guide', tag='Event internet', h1='RF wireless link vs optical fibre', h1cls='m',

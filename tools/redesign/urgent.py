@@ -97,7 +97,8 @@ def build_body():
     figs = urg_rf_gallery.find_all('figure')[:1] + sn_gallery.find_all('figure')
     gallery3 = '<div class="gallery g3">' + ''.join(f.decode(formatter='html5') for f in figs) + '</div>'
     letv = ('<p>At some venues it is quicker still: for the LeTV launch at Hyatt Regency, Delhi, we arranged and terminated a fibre '
-            'leased line within one day. Our guide to <a href="/articles/rf-wireless-link-vs-optical-fibre-internet-for-events-india">'
+            'leased line within one day, and when we returned to Buddh International Circuit in November 2026, the call came at '
+            '10:30 PM and everything was up and running by the next evening. Our guide to <a href="/articles/rf-wireless-link-vs-optical-fibre-internet-for-events-india">'
             'RF wireless links and optical fibre</a> compares the two routes in detail, including line of sight and the Fresnel zone.</p>')
 
     week = sn['If you have a week or more']
@@ -178,7 +179,7 @@ def build_body():
         '<h2 id="lead-times">How much notice a temporary internet line needs</h2>' + html(lt) +
         '<h2>If you have two or three days</h2>' + two_p1.decode(formatter='html5') + rf_p.decode(formatter='html5') + gallery3 + letv +
         '<h2>If you have a week or more</h2>' + html(week) +
-        '<h2 id="tight-deadlines">Two deployments under tight deadlines</h2>' + html(tight) +
+        '<h2 id="tight-deadlines">Three deployments under tight deadlines</h2>' + html(tight) +
         '<h2>From your message to a working line, step by step</h2>' + html(steps) +
         '<h2 id="urgent-event-wifi">Urgent event WiFi for a one-day or short event</h2>' + html(uw_intro) +
         '<h3>What we bring, even for a single day</h3>' + html(bring) +
