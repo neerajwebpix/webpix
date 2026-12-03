@@ -8,6 +8,7 @@ Source of [www.webpix.in](https://www.webpix.in), the website of Webpix Consulta
 - The site runs on a Cloudflare Worker with static assets. `wrangler.jsonc` tells Cloudflare to serve `public/`, use `404.html` for missing pages, and handle clean URLs (no `.html`).
 - The Worker is connected to this repository with **Cloudflare Workers Builds**. Every push to `main` deploys the site automatically, usually within a minute or two.
 - `public/_headers` sets browser caching and `public/_redirects` holds the 301 redirects from old URLs.
+- The design (live since 3 December 2026) is shared by every page: `assets/css/site.css`, `assets/js/site.js`, the fonts in `assets/fonts/` and the logos in `assets/brand/`.
 
 ## Making a change
 
