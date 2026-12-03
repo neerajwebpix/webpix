@@ -71,7 +71,7 @@ REWRITES = {
     '/services/dedicated-internet-bandwidth-for-events-across-india': [(
         'If the event is only days away, the route to the venue decides what is possible.',
         f'If the event is only days away, the route to the venue decides what is possible. Our page on <a href="{U}">urgent event internet and WiFi</a> sets out the lead time for each route and walks through what happens after you message us. If you need a line only for a day or a short run, see <a href="{S}">internet leased line for short term</a>.'), (
-        'Our fastest deliveries are on our',
+        'Our fastest deliveries are',
         f'Our fastest deliveries are set out on our <a href="{U}#tight-deadlines">urgent event internet page</a>: the Indian Racing League connectivity at Buddh International Circuit, rebuilt from scratch within a day of a 10:30 PM call in November 2026 and set up within three days for the first event there, and a fibre leased line at Hyatt Regency in one day. To choose between the two routes to a venue, read <a href="/articles/rf-wireless-link-vs-optical-fibre-internet-for-events-india">RF wireless link vs optical fibre</a>.')],
     '/services/temporary-internet-event-wifi-network-design-india': [(
         'Network design is scaled to the time available.',
