@@ -12,8 +12,8 @@ import content as C          # verified facts shared with the redesign options
 from seo_map import MAP, MERGED
 
 SITE = 'https://www.webpix.in'
-LIVE = '/home/claude/webpix/public'
-CSS_VER = '20261201a'
+LIVE = os.environ.get('WEBPIX_LIVE', '/home/claude/webpix/public')   # the live pages the preview is built from
+CSS_VER = '20261203b'
 
 esc = lambda s: html.escape(str(s), quote=True)
 
@@ -22,6 +22,28 @@ MERGED_FRAG = {
     '/services/temporary-internet-on-short-notice-india': 'lead-times',
     '/services/urgent-event-wifi-for-short-duration-india': 'urgent-event-wifi',
     '/services/rapid-deployment-event-internet-connectivity-india': 'tight-deadlines',
+    '/case-studies/internet-wifi-indian-racing-league-chennai-hyderabad': 'indian-racing-league-chennai-hyderabad',
+    '/case-studies/royal-enfield-rider-mania-event-wifi-goa': 'royal-enfield-rider-mania',
+    '/case-studies/iffco-sadan-elections-4k-cctv-delhi': 'iffco-sadan-elections',
+    '/case-studies/google-for-india-internet-event-wifi-delhi': 'google-for-india',
+    '/case-studies/youtube-brandcast-internet-event-wifi-nsci-dome-mumbai': 'youtube-brandcast',
+    '/case-studies/vivo-mobile-launch-internet-event-wifi': 'vivo-mobile-launch',
+    '/case-studies/thermo-fisher-internet-event-wifi-leonia-holistic-destination-hyderabad': 'thermo-fisher-hyderabad',
+    '/case-studies/novartis-multi-city-internet-event-wifi-india': 'novartis-multi-city',
+    '/case-studies/hotstar-ipl-2018-internet-event-wifi-3-cities': 'hotstar-ipl-2018',
+    '/case-studies/auto-expo-2018-maruti-event-wifi': 'auto-expo-2018-maruti',
+    '/case-studies/auto-expo-2014-2016-internet-event-wifi-greater-noida': 'auto-expo-2014-2016',
+    '/case-studies/enterprise-internet-event-wifi-case-studies-india': 'recurring-clients-2014-2018',
+    '/case-studies/google-developer-days-internet-event-wifi-biec-bangalore': 'google-developer-days',
+    '/case-studies/amazon-fire-tv-stick-launch-internet-event-wifi-delhi': 'amazon-fire-tv-stick-launch',
+    '/case-studies/maruti-ignis-launch-internet-event-wifi-ig-indoor-stadium-delhi': 'maruti-ignis-launch',
+    '/case-studies/ibm-global-think-forum-india-internet-event-wifi-leela-ambience-gurgaon': 'ibm-global-think-forum',
+    '/case-studies/gsma-mobile-360-india-internet-event-wifi-leela-ambience-gurgaon': 'gsma-mobile-360-india',
+    '/case-studies/letv-launch-internet-event-wifi-hyatt': 'letv-launch-hyatt-regency',
+    '/case-studies/coca-cola-internet-event-wifi-gurgaon': 'coca-cola-gurgaon',
+    '/clients': 'clients',
+    '/about/internet-event-wifi-cctv-portfolio-india': 'portfolio',
+    '/about/internet-event-wifi-cctv-industries-served-india': 'industries',
 }
 ROOT_FILES = ('/favicon.ico', '/favicon.svg', '/apple-touch-icon.png', '/site.webmanifest', '/robots.txt', '/sitemap.xml')
 
@@ -243,10 +265,8 @@ def cta_band(ctx, heading=None, text=None, wa_href=None, button='Send your venue
 
 # ------------------------------------------------------------------ footer
 FOOT_COMPANY = [
-    ('About: 15+ years on site', '/about/internet-event-wifi-cctv-infrastructure-experience-india'),
-    ('Portfolio', '/about/internet-event-wifi-cctv-portfolio-india'),
-    ('Industries we serve', '/about/internet-event-wifi-cctv-industries-served-india'),
-    ('Clients', '/clients'),
+    ('About Webpix: 15+ years on site', '/about/internet-event-wifi-cctv-infrastructure-experience-india'),
+    ('Clients', '/about/internet-event-wifi-cctv-infrastructure-experience-india#clients'),
     ('Case studies', '/event-log'),
     ('How we price', '/internet-event-wifi-cctv-pricing-scoping-india'),
     ('FAQ', '/faq/internet-event-wifi-cctv-faq-india'),
@@ -266,7 +286,6 @@ def footer(ctx):
 <div class="foot-brand">
 {logo(ctx)}
 <p>Temporary Internet Leased Line and Event WiFi, high-density WiFi, wired LAN and 4K CCTV for events across India, installed and run by our own engineers for 15+ years.</p>
-<a class="btn btn-coral btn-sm" href="{esc(WA_DEFAULT)}" target="_blank" rel="noopener">{icon('wa')}<span>WhatsApp us</span></a>
 </div>
 <nav class="foot-cols" aria-label="Footer">
 <div><h2 class="foot-h">{ctx.a(SERVICES_HUB, 'Services')}</h2><ul>{svc}</ul></div>

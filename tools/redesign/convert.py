@@ -9,7 +9,7 @@ from seo_map import MAP, MERGED, CITY_NAMES, VENUE_TITLES
 from urgent import parse, build_body as urgent_body
 
 SKIP = {'index.html', 'webpix-emailer01.html'}
-WIDE = {'/cities', '/venues', '/scenarios', '/guides', '/event-log', '/clients', '/404'}
+WIDE = {'/cities', '/venues', '/scenarios', '/guides', '/event-log', '/404'}
 HERO_ACTS = ('/services/', '/cities/', '/venues/', '/scenarios/')
 HERO_ACTS_EXTRA = {'/internet-event-wifi-cctv-pricing-scoping-india', '/services'}
 SVC_NAMES = {u: t for t, u in SERVICE_MENU}
@@ -21,7 +21,7 @@ PAGE_NAMES = {
     '/clients': 'Clients', '/contact': 'Contact', '/404': 'Page not found', '/faq/internet-event-wifi-cctv-faq-india': 'FAQ',
     '/internet-event-wifi-cctv-pricing-scoping-india': 'How we price',
     '/about/internet-event-wifi-cctv-industries-served-india': 'Industries we serve',
-    '/about/internet-event-wifi-cctv-infrastructure-experience-india': '15+ years of experience',
+    '/about/internet-event-wifi-cctv-infrastructure-experience-india': 'About Webpix',
     '/about/internet-event-wifi-cctv-portfolio-india': 'Portfolio',
 }
 
@@ -373,7 +373,7 @@ def convert(mode, rel):
     cta = cta_info or {}
     band = cta_band(ctx, heading=cta.get('heading'), text=cta.get('text'), wa_href=cta.get('wa'),
                     button=cta.get('button') or 'Send your venue and dates on WhatsApp')
-    body = (f'<main id="main">\n{hero(ctx, crumbs, kicker or "Webpix", h1, meta, lede, acts)}\n'
+    body = (f'<main id="main"{" class=\"pg-wide\"" if wide else ""}>\n{hero(ctx, crumbs, kicker or "Webpix", h1, meta, lede, acts)}\n'
             f'<div class="wrap body-grid{" wide" if wide else ""}">\n<article class="prose">\n{toc_m}{content}\n</article>\n{aside}\n</div>\n'
             f'{band}</main>\n')
 
@@ -391,24 +391,45 @@ def convert(mode, rel):
 
 
 def services_hub(mode):
-    """New /services hub: the service summaries already used on the homepage, one place to start."""
-    import home
+    """The /services hub: every service in one place, grouped by where it sits (the line, the room, the crew).
+    Its text is its own: each service is described by that page's own summary rather than the homepage's cards,
+    so the hub no longer repeats the homepage (79% shared wording before 3 Dec 2026)."""
     path = SERVICES_HUB
     ctx = Ctx(mode, path)
     title, desc, h1 = MAP[path]
     trail = [('Home', '/'), ('Services', path)]
-    sec = home.s02(ctx)
-    # reuse the rack from the homepage without its section heading
-    rack = sec[sec.index('<div class="rack">'):sec.rindex('<div class="sec-foot">')]
-    intro = ('<p>From bringing optical fibre into the venue to WiFi that holds up under load and 4K CCTV, we bring and run the full stack, '
-             'so your team can focus on the event. Each service below has its own page with what is included, how we deploy it and '
-             'the events where we have delivered it.</p>')
+    name = {u: t for t, u in SERVICE_MENU}
+    groups = [
+        ('the-line', 'The line: internet into the venue', 'A dedicated line, sized for your event and timed to your dates.',
+         ['/services/dedicated-internet-bandwidth-for-events-across-india', URGENT, SHORT_TERM]),
+        ('the-room', 'The room: WiFi, network and cameras', 'Everything between the line and the last device in the hall.',
+         ['/services/temporary-internet-leased-line-event-wifi-india', '/services/temporary-internet-event-wifi-access-points-india',
+          '/services/temporary-internet-event-wifi-network-design-india', '/services/4k-cctv-surveillance-for-events-across-india']),
+        ('the-crew', 'The crew: who runs it', 'Our own engineers and inventory, including WiFi on internet you already have.',
+         ['/services/temporary-internet-event-wifi-in-house-engineers-india', '/services/managed-event-wifi-wired-lan-deployment-india']),
+    ]
+    assert sorted(u for g in groups for u in g[3]) == sorted(u for _, u in SERVICE_MENU)
+
+    def summary(u):
+        d = (MAP.get(u) or (None, None, None))[1]
+        if not d:
+            live = BeautifulSoup(open(os.path.join(LIVE, u.lstrip('/') + '.html'), encoding='utf-8').read(), 'lxml')
+            d = live.find('meta', attrs={'name': 'description'})['content']
+        return d
+
+    intro = (f'<p>We provide {len(SERVICE_MENU)} services for events in India, grouped below by where they sit: the internet line coming '
+             'into the venue, the network inside it, and the people who run it. Each service page explains what is included, how we '
+             'deploy it and the events where we have delivered it.</p>')
+    blocks = ''
+    for gid, h, lead, urls in groups:
+        items = ''.join(f'<li><h3>{ctx.a(u, esc(name[u]))}</h3><p>{esc(summary(u))}</p></li>' for u in urls)
+        blocks += f'<h2 id="{gid}">{esc(h)}</h2><p class="svc-lead">{esc(lead)}</p><ul class="svc-list">{items}</ul>'
     more = (f'<h2 id="by-event-type">By event type</h2><p>Different events stress a network in different ways. Our '
             f'{ctx.a("/scenarios", "event type guides")} cover conferences, launches, trade shows, sports, concerts, weddings, government events and remote sites.</p>'
             f'<h2 id="pricing">What it costs</h2><p>Pricing depends on the venue, the hardware and the bandwidth. Our '
             f'{ctx.a(PRICING[1], "pricing and scoping page")} shows real project sizes and the three factors that move a quote.</p>')
-    body = (f'<main id="main">\n{hero(ctx, breadcrumb_html(ctx, trail), "Services", h1, "", None, True)}\n'
-            f'<div class="wrap body-grid wide"><article class="prose">{intro}<h2 id="all-services">All services</h2>{rack}{more}</article></div>\n'
+    body = (f'<main id="main" class="pg-wide">\n{hero(ctx, breadcrumb_html(ctx, trail), "Services", h1, "", None, True)}\n'
+            f'<div class="wrap body-grid wide"><article class="prose">{intro}{blocks}{more}</article></div>\n'
             f'{cta_band(ctx)}</main>\n')
     schema = [breadcrumb_schema(trail)] if mode == 'prod' else []
     if mode == 'prod':

@@ -11,7 +11,8 @@ box), and adds the data attributes the new site's form script reads.
 """
 from bs4 import BeautifulSoup, Tag
 
-LIVE = '/home/claude/webpix/public'
+import os
+LIVE = os.environ.get('WEBPIX_LIVE', '/home/claude/webpix/public')
 SRC = 'services/urgent-temporary-internet-for-event-india.html'
 VOID = ('source', 'img', 'br', 'hr', 'input', 'wbr', 'track', 'embed', 'col', 'area', 'meta', 'link', 'param')
 FORM_TEXT = 'Hello Webpix, please check internet connectivity availability for my event.'

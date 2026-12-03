@@ -286,8 +286,8 @@ def s04(ctx):
           'A dated log of the lines and networks behind events in India. Every figure is from our own deployment records.')}
 <div class="track">
 <a href="{esc(ctx.href('/about/internet-event-wifi-cctv-infrastructure-experience-india'))}"><b>15+</b><span>Years delivering event infrastructure</span></a>
-<a href="{esc(ctx.href('/about/internet-event-wifi-cctv-portfolio-india'))}"><b>100s</b><span>Events delivered across India</span></a>
-<a href="{esc(ctx.href('/about/internet-event-wifi-cctv-industries-served-india'))}"><b>Multi-sector</b><span>Trusted by brands across auto, tech, FMCG and more</span></a>
+<a href="{esc(ctx.href('/about/internet-event-wifi-cctv-infrastructure-experience-india#portfolio'))}"><b>100s</b><span>Events delivered across India</span></a>
+<a href="{esc(ctx.href('/about/internet-event-wifi-cctv-infrastructure-experience-india#industries'))}"><b>Multi-sector</b><span>Trusted by brands across auto, tech, FMCG and more</span></a>
 </div>
 <div class="log-wrap" role="region" aria-labelledby="log-cap" tabindex="0">
 <table class="log-table">
@@ -328,7 +328,7 @@ def s05(ctx):
 {sec_head('05', 'Trusted by', 'Brands that ran their events in India on our lines', 's5',
           'Technology, automotive, healthcare and consumer brands have used Webpix for a Temporary Internet Leased Line and Event WiFi.')}
 <ul class="logos">{items}</ul>
-<div class="sec-foot">{ctx.a('/clients', 'View all clients' + icon('arrow'), cls='text-link')}</div>
+<div class="sec-foot">{ctx.a('/about/internet-event-wifi-cctv-infrastructure-experience-india#clients', 'View all clients' + icon('arrow'), cls='text-link')}</div>
 </div>
 </section>
 """

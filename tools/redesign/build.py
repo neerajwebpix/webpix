@@ -1,6 +1,10 @@
 """Build the overhauled webpix.in.
 
 usage: python3 build.py preview   -> /home/claude/webpix/public/new  (served at www.webpix.in/new/)
+NOTE (3 Dec 2026): until branch restructure-2026-12 is merged into main, the preview must be built from it,
+because /new already reflects that restructure (case studies in /event-log, one About page):
+  WEBPIX_LIVE=/home/claude/webpix-rs/public python3 build.py preview
+Any edit to live pages in the meantime goes to both main and the branch.
        python3 build.py prod      -> /home/claude/work/newsite/out-prod (go-live candidate, kept local)
 """
 import os, shutil, sys
