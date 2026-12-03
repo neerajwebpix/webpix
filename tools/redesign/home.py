@@ -213,7 +213,7 @@ def s03(ctx):
 <div class="lt-scale" aria-hidden="true"><div class="lt-track">{bars}</div><div class="lt-ticks">{ticks}</div></div>
 <p class="lt-note">Typical lead times in days, counted from the day the venue and dates are confirmed. They depend on the venue’s existing infrastructure, the providers that reach it and line of sight, so we do not promise same-day or next-day delivery everywhere.</p>
 <ul class="lt-marks">
-<li><b>&lt; 1 day</b><span>Indian Racing League 2026, back at Buddh International Circuit in November: the call came at 10:30 PM, and everything was up and running by the next evening. {ctx.a(EV['irl26']['href'].split('#')[0] + '#race-weekend-photos', 'Photos')}</span></li>
+<li><b>&lt; 1 day</b><span>Indian Racing League 2026, back at Buddh International Circuit in November: the call came at 10:30 PM, and everything, rebuilt from scratch, was up and running by the next evening. {ctx.a(EV['irl26']['href'].split('#')[0] + '#nov-2026', 'Case study')}</span></li>
 <li><b>1 day</b><span>LeTV launch, Hyatt Regency Delhi: a 250 Mbps line arranged with the provider, terminated and deployed. {ctx.a(EV['letv']['href'], 'Case study')}</span></li>
 <li><b>3 days</b><span>Indian Racing League 2026, Buddh International Circuit: complete deployment, fibre plus RF backup. {ctx.a(EV['irl26']['href'], 'Case study')}</span></li>
 </ul>
@@ -231,7 +231,7 @@ def s03(ctx):
 
 LOG = [
     ('Oct · Nov 2026', 'irl26', 'Indian Racing League 2026', 'Buddh International Circuit, Greater Noida', '500 Mbps fibre + 300 Mbps RF',
-     'Live SRT feeds to Jio Hotstar, YouTube Live and Star Sports, with WiFi for 100 people at two locations. Back for 28–29 November, set up within a day of a 10:30 PM call.'),
+     'Live SRT feeds to Jio Hotstar, YouTube Live and Star Sports, with WiFi for 100 people at two locations. Back for 28–29 November, rebuilt from scratch within a day of a 10:30 PM call, with a third WiFi zone about 600 m of fibre from the production room.'),
     ('2019 · 2020', 'gfi', 'Google for India', 'Hyatt Regency and JLN Stadium, Delhi', '850 Mbps',
      'A complete WiFi and LAN build for 1,200 attendees.'),
     ('Dec 2017', 'gdd', 'Google Developer Days', 'BIEC, Bengaluru', '2.7 Gbps from 3 ISPs',
