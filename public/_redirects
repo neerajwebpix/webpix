@@ -115,3 +115,7 @@
 /about/event-wifi-cctv-portfolio /about/internet-event-wifi-cctv-portfolio-india 301
 /faq/event-wifi-internet-cctv-faq /faq/internet-event-wifi-cctv-faq-india 301
 /event-wifi-cctv-pricing-scoping /internet-event-wifi-cctv-pricing-scoping-india 301
+# 3 Dec 2026: urgent / short-notice pages merged into one page (each lands on its matching section)
+/services/temporary-internet-on-short-notice-india /services/urgent-temporary-internet-for-event-india#lead-times 301
+/services/urgent-event-wifi-for-short-duration-india /services/urgent-temporary-internet-for-event-india#urgent-event-wifi 301
+/services/rapid-deployment-event-internet-connectivity-india /services/urgent-temporary-internet-for-event-india#tight-deadlines 301
