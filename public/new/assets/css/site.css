@@ -26,6 +26,7 @@
 /* ---------------------------------------------------------------- base */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--bar) + 16px)}
+body{overflow-x:clip}
 body{margin:0;font-family:var(--f-body);font-size:1.0625rem;line-height:1.65;color:var(--ink);background:var(--paper);
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 img,svg,video,iframe{max-width:100%}
@@ -114,11 +115,18 @@ table{border-collapse:collapse}
   .bar-acts{margin-left:auto}
 }
 @media (max-width:520px){
+  .bar{gap:8px}
   .bar-acts{gap:6px}
-  .price-btn{padding:0 10px;font-size:.88rem}
-  .wa-btn{padding:0 12px}
+  .logo{flex:0 1 auto;min-width:0}
+  .logo img{width:clamp(76px,25vw,100px);height:auto}
+  .price-btn{padding:0 10px;font-size:.86rem;white-space:normal;line-height:1.1;text-align:center}
+  .wa-btn{width:48px;padding:0}
   .wa-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-  .logo img{width:100px;height:28px}
+  main .btn{white-space:normal;text-align:center}
+  .cta-acts .btn{width:100%}
+}
+@media (max-width:380px){
+  .topbar .wrap{padding-left:14px;padding-right:14px}
 }
 
 /* ---------------------------------------------------------------- dark surfaces */
@@ -603,20 +611,19 @@ a.reach-item:hover{border-color:var(--ink);color:var(--ink)}
 
 /* ---------------------------------------------------------------- responsive */
 @media (max-width:1079px){
-  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:40px}
   .drawing{max-width:760px}
-  .ground,.lt,.gf,.brief,.places{grid-template-columns:1fr}
+  .ground,.lt,.gf,.brief,.places{grid-template-columns:minmax(0,1fr)}
   .rack-row{grid-template-columns:1fr}
   .logos{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .body-grid{grid-template-columns:1fr}
-  .side{position:static}
-  .side .toc{display:none}
+  .body-grid{grid-template-columns:minmax(0,1fr)}
+  .side{display:none}
   .toc-m{display:block;margin:0 0 28px;border:1px solid var(--line);border-radius:var(--r);background:var(--mist)}
   .toc-m summary{min-height:52px;display:flex;align-items:center;padding:0 16px;font-family:var(--f-mono);font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;cursor:pointer}
   .toc-m ol{margin:0;padding:0 16px 14px 34px}
   .toc-m a{display:block;padding:6px 0;color:var(--ink);text-decoration:none}
   .foot-top{grid-template-columns:1fr}
-  .cta-grid{grid-template-columns:1fr}
+  .cta-grid{grid-template-columns:minmax(0,1fr)}
   .sec-head{grid-template-columns:1fr}
 }
 @media (max-width:760px){
@@ -657,4 +664,17 @@ a.reach-item:hover{border-color:var(--ink);color:var(--ink)}
   .hero-acts .btn{width:100%}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* large screens: text sits in a centred column of fixed width (lines stay left-aligned for reading);
+   cards, tables and diagrams keep the full width; homepage section headings and intros are centred */
+@media (min-width:1080px){
+  .body-grid{grid-template-columns:minmax(0,47rem) 300px;justify-content:center}
+  .body-grid.wide{grid-template-columns:minmax(0,1fr)}
+  .phero .wrap{max-width:calc(47rem + clamp(32px,5vw,72px) + 300px + 2*var(--gut))}
+  .pg-wide .phero .wrap{max-width:calc(47rem + 2*var(--gut))}
+  .wide .prose>:is(p,h2,h3,h4,blockquote,dl),.wide .prose>:is(ul,ol):not([class]){max-width:47rem;margin-left:auto;margin-right:auto}
+  .sec-head{display:block;text-align:center;max-width:52rem;margin-left:auto;margin-right:auto}
+  .sec-head h2{max-width:none}
+  .sec-head .intro{max-width:40em;margin:18px auto 0}
+  .sec-foot{justify-content:center}
+}
 @media print{.topbar,.cta-band,.footer,.side,.toc-m{display:none}.on-night{background:#fff;color:#000}.on-night h1{color:#000}}
