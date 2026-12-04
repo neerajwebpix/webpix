@@ -11,4 +11,18 @@
 /* hall plan hotspots: yellow and underlined so they read as links */
 .plan-svg .callout text{fill:var(--fibre);text-decoration:underline}
 .plan-svg .callout:hover text,.plan-svg .callout:focus text{fill:#fff}
-@media print{a[href]::before,a[href]::after{display:none!important}}
+/* Wide tables on phones (4 Dec 2026): site.js wraps each sideways-scrolling table in .xs-frame and puts a swipe hint above it;
+   a shade marks the side that is cut off, and the hint fades once the visitor has swiped */
+.xs-frame{position:relative}
+.xs-frame::before,.xs-frame::after{content:"";position:absolute;top:0;bottom:0;width:28px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:1}
+.xs-frame::after{right:0;background:linear-gradient(to left,rgba(12,27,51,.22),rgba(12,27,51,0))}
+.xs-frame::before{left:0;background:linear-gradient(to right,rgba(12,27,51,.22),rgba(12,27,51,0))}
+.xs-frame.xs-on:not(.xs-end)::after,.xs-frame.xs-on.xs-start::before{opacity:1}
+.xs-frame.xs-on>.table-wrap,.xs-frame.xs-on>.log-wrap{margin-top:8px}
+.xs-hint{display:none;align-items:center;justify-content:flex-end;gap:8px;margin:18px 0 0;font-family:var(--f-mono);font-size:.76rem;line-height:1.3;color:var(--ink-2);transition:opacity .3s}
+.xs-hint.xs-on{display:flex}
+.xs-hint.xs-done{opacity:0;visibility:hidden}
+.xs-hint svg{width:26px;height:26px;color:var(--coral-ink);flex:none}
+@media (prefers-reduced-motion:no-preference){.xs-hint.xs-on svg{animation:xs-swipe 1.4s ease-in-out .4s 5}}
+@keyframes xs-swipe{0%,100%{transform:translateX(0)}50%{transform:translateX(-12px)}}
+@media print{a[href]::before,a[href]::after{display:none!important}.xs-hint,.xs-frame::before,.xs-frame::after{display:none!important}}

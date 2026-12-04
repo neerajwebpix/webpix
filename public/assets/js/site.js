@@ -62,4 +62,55 @@
     });
     update();
   });
+
+  /* wide tables that scroll sideways on phones: a swipe hint above the table, a shade on the side that is cut off,
+     and one short peek the first time the table comes into view, so visitors can tell part of it is off screen */
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hand = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+    '<path d="M9.5 14V5.2a1.5 1.5 0 0 1 3 0V11"/><path d="M12.5 10.2a1.5 1.5 0 0 1 3 0V11.6"/>' +
+    '<path d="M15.5 11a1.5 1.5 0 0 1 3 0v4.2a6.3 6.3 0 0 1-6.3 6.3h-.9a5.6 5.6 0 0 1-4.5-2.3l-3-4.1a1.55 1.55 0 0 1 2.3-2.1L9.5 15.3"/>' +
+    '<path d="M7.6 3.6H3.2M3.2 3.6l1.7-1.7M3.2 3.6l1.7 1.7" stroke-width="1.5"/></svg>';
+  document.querySelectorAll('.table-wrap, .log-wrap').forEach(function (box) {
+    var frame = document.createElement('div');
+    frame.className = 'xs-frame';
+    box.parentNode.insertBefore(frame, box);
+    frame.appendChild(box);
+    var hint = document.createElement('div');
+    hint.className = 'xs-hint';
+    hint.setAttribute('aria-hidden', 'true');
+    hint.innerHTML = hand + '<span>Swipe left to see more</span>';
+    frame.parentNode.insertBefore(hint, frame);
+    var peeking = false, touched = false;
+    function state() {
+      var over = box.scrollWidth > box.clientWidth + 2;
+      frame.classList.toggle('xs-on', over);
+      hint.classList.toggle('xs-on', over);
+      frame.classList.toggle('xs-start', box.scrollLeft > 2);
+      frame.classList.toggle('xs-end', box.scrollLeft + box.clientWidth >= box.scrollWidth - 2);
+    }
+    box.addEventListener('scroll', function () {
+      state();
+      if (!peeking && box.scrollLeft > 16) hint.classList.add('xs-done');
+    }, { passive: true });
+    ['pointerdown', 'touchstart', 'wheel'].forEach(function (name) {
+      box.addEventListener(name, function () { touched = true; }, { passive: true });
+    });
+    window.addEventListener('resize', state);
+    state();
+    if (still || !('IntersectionObserver' in window)) return;
+    var seen = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      seen.disconnect();
+      setTimeout(function () {
+        if (touched || !frame.classList.contains('xs-on') || box.scrollLeft > 0) return;
+        peeking = true;
+        box.scrollTo({ left: 72, behavior: 'smooth' });
+        setTimeout(function () {
+          if (!touched) box.scrollTo({ left: 0, behavior: 'smooth' });
+          setTimeout(function () { peeking = false; }, 700);
+        }, 900);
+      }, 600);
+    }, { threshold: 0.2 });
+    seen.observe(box);
+  });
 })();
