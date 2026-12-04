@@ -8,4 +8,7 @@
 .foot-cols li a{display:table-cell;vertical-align:middle;height:44px}
 .lab-grid .lab-tile[href]{padding-right:34px}
 .lab-grid .lab-tile[href]::after{top:9px;right:8px;width:22px;height:22px;background-size:12px auto}
+/* hall plan hotspots: yellow and underlined so they read as links */
+.plan-svg .callout text{fill:var(--fibre);text-decoration:underline}
+.plan-svg .callout:hover text,.plan-svg .callout:focus text{fill:#fff}
 @media print{a[href]::before,a[href]::after{display:none!important}}
