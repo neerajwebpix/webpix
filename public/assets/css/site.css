@@ -58,3 +58,5 @@
 @media print{.foot-search,.ss-form{display:none!important}}
 .ss-more-wrap{margin:24px 0 0}
 .wide .prose>:is(.ss-form,.ss-results,.ss-more-wrap,.ss-none){max-width:47rem;margin-left:auto;margin-right:auto}
+/* developer credit, last line of the footer */
+.foot-credit{text-align:right}

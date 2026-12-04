@@ -14,4 +14,5 @@
 - Facts, figures, client names and case-study details come only from the site owner. Never invent them.
 - The core service is called "Temporary Internet Leased Line and Event WiFi".
 - Site search: the footer of every page starts with the "Didn't find what you were looking for? Search this website" box (`.foot-search`); `/404` and `/search` have their own box in `<main>` instead. The form sends `?q=` to `/search`, whose inline script queries the Pagefind index and links results by clean URL.
+- Developer credit (Northember, https://www.northemberdigital.com/): the footer's last line "Website developed by NorthemberDigital.com" is right-aligned and its link stays `rel=nofollow` (Google's advice for site-wide "made by" links); the one followed link is in the About page's "About this website" section; the home page WebSite JSON-LD names Northember as `creator`. Don't add more credit links.
 - Keep the repository private, and never commit tokens, passwords or private documents.
