@@ -55,6 +55,11 @@
     form.addEventListener('input', update);
     form.addEventListener('change', update);
     form.addEventListener('submit', update);
+    /* the email button is a link, so the browser does not check required fields for it: check them here, as WhatsApp does */
+    if (mail) mail.addEventListener('click', function (e) {
+      update();
+      if (!form.checkValidity()) { e.preventDefault(); form.reportValidity(); }
+    });
     update();
   });
 })();
