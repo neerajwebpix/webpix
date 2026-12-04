@@ -3,6 +3,8 @@
   // Must match the Worker's name in the Cloudflare dashboard (Workers & Pages).
   "name": "webpix",
   "compatibility_date": "2026-11-30",
+  // Builds the site search index (public/pagefind/, settings in pagefind.yml) before every deploy and dry run.
+  "build": { "command": "npx --yes pagefind@1.6.0" },
   // Static site only: everything in ./public is served as-is, with _headers and _redirects applied.
   "assets": {
     "directory": "./public",

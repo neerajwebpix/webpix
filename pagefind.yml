@@ -1,0 +1,16 @@
+# Site search index for /search (added 4 Dec 2026).
+# wrangler runs Pagefind before every deploy and dry run ("build" in wrangler.jsonc). It reads this file and
+# writes the index to public/pagefind/, which is git-ignored. Only pages whose <main> carries
+# data-pagefind-body are indexed: every page except /404, /search and the emailer.
+site: public
+# Left out of the index: text that repeats on every page (breadcrumbs, byline, hero and side buttons,
+# the "On this page" lists, the closing call-to-action band) and forms.
+exclude_selectors:
+  - ".crumbs"
+  - ".phero .meta"
+  - ".hero-acts"
+  - ".toc"
+  - ".toc-m"
+  - ".side-cta"
+  - ".cta-band"
+  - "form"
