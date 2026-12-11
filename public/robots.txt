@@ -1,4 +1,22 @@
+# Webpix: search engines and AI answer engines are welcome on every page.
 User-agent: *
+Allow: /
+Disallow: /webpix-emailer01
+
+# Named explicitly so the intent is clear to AI crawlers.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
 Allow: /
 Disallow: /webpix-emailer01
 
